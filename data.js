@@ -1,0 +1,61 @@
+/* Exercises: id:[pattern, min level 1-3, avoid with (k knee, s shoulder, b back), photo, reversed photos, arabic, french, tip ar, tip fr, flags]
+   flags: c compound, a assisted (less weight = harder), t timed in seconds, u per side, n no weight, one single photo
+   Photos: free-exercise-db (public domain). */
+const EX={
+legpress:['squat',1,'','Leg_Press',0,'ضغط الأرجل','Presse à cuisses','القدمان في أعلى المنصة. أنزل ببطء ولا ترفع أسفل ظهرك عن المقعد.','Pieds hauts sur le plateau. Descends lentement, le bas du dos reste collé au siège.','c'],
+benchsq:['squat',1,'','Dumbbell_Squat_To_A_Bench',0,'سكوات بالدمبل إلى المقعد','Squat haltères sur banc','المس المقعد ثم انهض. المقعد يحدد عمق النزول.','Touche le banc puis remonte. Le banc fixe la profondeur.','c'],
+goblet:['squat',1,'k','Goblet_Squat',0,'سكوات بالدمبل أمام الصدر','Goblet squat','الدمبل ملتصق بالصدر والظهر مستقيم والكعبان على الأرض.','Haltère contre la poitrine, dos droit, talons au sol.','c'],
+power:['squat',2,'kb','gym-power-squat',0,'باور سكوات (Etenon)','Power squat (Etenon)','الظهر ملتصق بالمسند. ادفع بالقدم كاملة.','Dos collé au dossier. Pousse avec tout le pied.','c one'],
+smithsq:['squat',2,'kb','Smith_Machine_Squat',1,'سكوات على سميث','Squat à la Smith machine','القدمان أمام البار قليلًا والظهر مستقيم.','Pieds un peu devant la barre, dos droit.','c'],
+hack:['squat',2,'k','Hack_Squat',0,'هاك سكوات','Hack squat','الظهر ملتصق بالمسند. انزل ببطء.','Dos collé au dossier. Descends lentement.','c'],
+boxsq:['squat',3,'b','Box_Squat',0,'سكوات على الصندوق','Box squat à la barre','اجلس على الصندوق بتحكم ثم ادفع. لا ترتدّ.','Assieds-toi sur la boîte avec contrôle, puis pousse. Pas de rebond.','c'],
+rdldb:['hinge',1,'b','Stiff-Legged_Dumbbell_Deadlift',0,'ديدليفت رومانية بالدمبل','Soulevé de terre roumain, haltères','ادفع الورك للخلف، والدمبل قريب من الساق، والظهر مستقيم.','Recule les hanches, haltères près des jambes, dos droit.','c'],
+bridge:['hinge',1,'','Barbell_Glute_Bridge',0,'جسر الأرداف بالبار','Pont fessier à la barre','اعصر الأرداف ثانيتين في الأعلى. لا تقوّس ظهرك.','Serre les fessiers 2 secondes en haut, sans cambrer.','c'],
+rdl:['hinge',2,'b','Romanian_Deadlift',1,'ديدليفت رومانية بالبار','Soulevé de terre roumain, barre','البار يلامس الفخذين طوال الحركة، والظهر مستقيم.','La barre frôle les cuisses, dos droit.','c'],
+thrust:['hinge',2,'','Barbell_Hip_Thrust',0,'دفع الورك بالبار','Hip thrust à la barre','أعلى الظهر على المقعد. توقف ثانية في الأعلى.','Haut du dos sur le banc. Pause d’une seconde en haut.','c'],
+curlseat:['ham',1,'','Seated_Leg_Curl',0,'ثني الأرجل جالسًا','Leg curl assis','نزول بطيء في ثلاث ثوانٍ.','Retour lent, en trois secondes.',''],
+curllie:['ham',1,'b','Lying_Leg_Curls',0,'ثني الأرجل مستلقيًا','Leg curl allongé','الحوض ملتصق بالمقعد.','Le bassin reste collé au banc.',''],
+chestm:['hpress',1,'','Machine_Bench_Press',0,'ضغط الصدر بالآلة','Presse pectorale','القبضتان بمستوى وسط الصدر والكتفان للخلف.','Poignées à hauteur du milieu de la poitrine, épaules en arrière.','c'],
+dbbench:['hpress',2,'','Dumbbell_Bench_Press',0,'ضغط مستوٍ بالدمبل','Développé couché aux haltères','المرفقان بزاوية 45° تقريبًا مع الجذع.','Coudes à environ 45° du buste.','c'],
+smithb:['hpress',2,'s','Smith_Machine_Bench_Press',0,'ضغط مستوٍ على سميث','Développé couché à la Smith','البار ينزل إلى وسط الصدر بتحكم.','La barre descend au milieu de la poitrine, sous contrôle.','c'],
+decl:['hpress',2,'s','Decline_Dumbbell_Bench_Press',0,'ضغط منحدر بالدمبل','Développé décliné aux haltères','ثبّت القدمين جيدًا قبل حمل الدمبل.','Cale bien tes pieds avant de prendre les haltères.','c'],
+smithi:['ipress',1,'','Smith_Machine_Incline_Bench_Press',0,'ضغط مائل على سميث','Développé incliné à la Smith','المقعد بزاوية 30°. البار إلى أعلى الصدر.','Banc à 30°. La barre va vers le haut de la poitrine.','c'],
+bbi:['ipress',2,'s','Barbell_Incline_Bench_Press_-_Medium_Grip',0,'ضغط مائل بالبار','Développé incliné à la barre','المقعد بزاوية 30°. اطلب من يساعدك في الأوزان الثقيلة.','Banc à 30°. Demande une parade quand c’est lourd.','c'],
+pdn:['vpull',1,'','V-Bar_Pulldown',1,'سحب أمامي بقبضة محايدة','Tirage vertical, prise neutre','اسحب إلى أعلى الصدر دون التأرجح.','Tire vers le haut de la poitrine sans te balancer.','c'],
+pdw:['vpull',1,'s','Wide-Grip_Lat_Pulldown',0,'سحب أمامي بقبضة واسعة','Tirage vertical, prise large','أنزل المرفقين نحو جنبيك.','Descends les coudes vers les côtes.','c'],
+pd1:['vpull',1,'','One_Arm_Lat_Pulldown',0,'سحب بذراع واحدة على الكابل','Tirage vertical à un bras','ابدأ بالجهة الأضعف.','Commence par le côté le plus faible.','c u'],
+pull:['vpull',2,'s','Pullups',0,'عقلة مدعومة','Tractions assistées','سجّل وزن المساعدة: كلما نقص صار التمرين أصعب.','Note le poids d’assistance : moins il y en a, plus c’est dur.','c a'],
+rowm:['hrow',1,'','Leverage_Iso_Row',0,'تجديف جالس مدعوم على الصدر','Rowing assis, appui poitrine','الصدر ملتصق بالمسند طوال الحركة.','La poitrine reste contre l’appui.','c'],
+rowc:['hrow',1,'','Seated_Cable_Rows',0,'تجديف جالس بالكابل','Tirage horizontal à la poulie','الجذع ثابت. اسحب نحو البطن.','Buste immobile. Tire vers le ventre.','c'],
+tbar:['hrow',2,'','Lying_T-Bar_Row',0,'تجديف T-bar مدعوم على الصدر','Rowing T-bar, appui poitrine','الصدر على المسند. اعصر لوحي الكتف.','Poitrine sur l’appui. Serre les omoplates.','c'],
+shm:['ohp',1,'s','Machine_Shoulder_Military_Press',0,'ضغط الكتف بالآلة','Presse épaules','الظهر ملتصق بالمسند.','Dos collé au dossier.','c'],
+shdb:['ohp',2,'s','Dumbbell_Shoulder_Press',0,'ضغط الكتف بالدمبل','Développé épaules aux haltères','لا تقوّس أسفل ظهرك.','Ne cambre pas le bas du dos.','c'],
+fly:['fly',1,'','Butterfly',1,'تفتيح بالآلة','Écarté à la machine (pec fly)','لا ترجع بيديك خلف مستوى الصدر.','Ne laisse pas les mains passer derrière la poitrine.',''],
+cross:['fly',2,'s','Cable_Crossover',0,'تفتيح بالكابل','Écarté à la poulie','اجمع اليدين أمام الصدر بتحكم.','Rapproche les mains devant toi, sous contrôle.',''],
+lat:['lat',1,'','Side_Lateral_Raise',0,'رفع جانبي بالدمبل','Élévations latérales aux haltères','وزن خفيف. ارفع حتى مستوى الكتف لا أعلى.','Charge légère. Monte jusqu’à l’épaule, pas plus haut.',''],
+latc:['lat',2,'','Standing_Low-Pulley_Deltoid_Raise',1,'رفع جانبي بالكابل','Élévation latérale à la poulie','ارفع ببطء حتى مستوى الكتف.','Monte lentement jusqu’à l’épaule.','u'],
+rearm:['rear',1,'','Reverse_Machine_Flyes',0,'رفرفة خلفية بالآلة','Oiseau à la machine','افتح الذراعين بمستوى الكتف دون رفعهما.','Ouvre les bras à hauteur d’épaule sans hausser les épaules.',''],
+face:['rear',1,'','Face_Pull',0,'سحب الحبل نحو الوجه','Face pull à la corde','اسحب نحو الوجه والمرفقان مرتفعان.','Tire vers le visage, coudes hauts.',''],
+bim:['bi',1,'','Machine_Bicep_Curl',0,'بايسبس بالآلة','Curl biceps à la machine','المرفقان ثابتان. نزول بطيء.','Coudes fixes. Descente lente.',''],
+bidb:['bi',1,'','Dumbbell_Alternate_Bicep_Curl',0,'بايسبس بالدمبل بالتبديل','Curl alterné aux haltères','لا تؤرجح جذعك.','Ne balance pas le buste.','u'],
+ham:['bi',1,'','Hammer_Curls',0,'هامر بالدمبل','Curl marteau aux haltères','راحتا اليدين متقابلتان.','Paumes face à face.',''],
+trir:['tri',1,'','Triceps_Pushdown_-_Rope_Attachment',0,'ترايسبس بالحبل','Extension triceps à la corde','المرفقان ملتصقان بالجنب.','Coudes collés au corps.',''],
+trim:['tri',1,'','Machine_Triceps_Extension',0,'ترايسبس بالآلة','Extension triceps à la machine','افرد الذراعين كاملًا دون دفع بالكتف.','Tends les bras sans pousser avec les épaules.',''],
+trio:['tri',2,'s','Cable_Rope_Overhead_Triceps_Extension',0,'ترايسبس فوق الرأس بالحبل','Extension triceps au-dessus de la tête','المرفقان ثابتان قرب الرأس.','Coudes fixes près de la tête.',''],
+calfm:['calf',1,'','Calf_Press',0,'سمانة بالآلة','Mollets à la machine','مدى كامل، وتوقف ثانية في الأعلى.','Amplitude complète, pause d’une seconde en haut.',''],
+calfs:['calf',1,'','Smith_Machine_Calf_Raise',0,'سمانة واقفًا على سميث','Mollets debout à la Smith','أصابع القدمين على درجة.','Pointes de pieds sur une marche.',''],
+abd:['glute',1,'','Thigh_Abductor',0,'إبعاد الفخذين بالآلة','Machine abducteurs','افتح ببطء وتوقف ثانية.','Ouvre lentement, pause d’une seconde.',''],
+add:['adduc',1,'','Thigh_Adductor',0,'ضم الفخذين بالآلة','Machine adducteurs','ابدأ بفتحة مريحة وزدها مع الوقت.','Commence avec une ouverture confortable.',''],
+plank:['core',1,'','Plank',0,'بلانك','Gainage (planche)','الجسم خط مستقيم. تنفّس بشكل طبيعي.','Corps bien aligné. Respire normalement.','t n'],
+pallof:['core',1,'','Pallof_Press',0,'ضغط بالوف بالكابل','Pallof press à la poulie','ادفع أمامك دون أن يدور جذعك.','Pousse devant toi sans laisser le buste tourner.','u'],
+side:['core',1,'s','Side_Bridge',0,'بلانك جانبي','Gainage latéral','الحوض مرتفع والجسم مستقيم.','Bassin haut, corps aligné.','t n u'],
+rcr:['core',1,'b','Reverse_Crunch',0,'كرنش عكسي','Crunch inversé','ارفع الحوض ببطء دون اندفاع.','Décolle le bassin lentement, sans élan.','n'],
+wheel:['core',3,'sb','Ab_Roller',0,'عجلة البطن','Roue abdominale','لا تدع أسفل ظهرك ينزل.','Ne laisse pas le bas du dos s’affaisser.','n']};
+/* Slots in order of importance. "squat1" = second choice in that pattern. */
+const TPL={
+2:[['fullA','squat hpress hrow ham lat core tri bi calf fly glute'],['fullB','hinge vpull ipress squat1 rear core1 bi1 tri1 calf1 ohp adduc']],
+3:[['fullA','squat hpress hrow ham lat core tri calf fly'],['fullB','hinge vpull ipress squat1 rear bi core1 glute lat1'],['fullC','squat2 hrow1 hpress1 hinge1 ohp vpull1 tri1 core2 bi1 calf1']],
+4:[['upA','hpress vpull ipress hrow lat tri bi rear fly'],['loA','squat hinge ham squat1 calf core glute adduc'],['upB','ipress1 hrow1 hpress1 vpull1 rear1 bi1 tri1 lat1 ohp'],['loB','hinge1 squat2 ham1 glute calf1 core1 squat3 adduc']]};
+const DN={fullA:['الجسم كامل A','Corps entier A'],fullB:['الجسم كامل B','Corps entier B'],fullC:['الجسم كامل C','Corps entier C'],upA:['علوي A','Haut du corps A'],upB:['علوي B','Haut du corps B'],loA:['سفلي A','Bas du corps A'],loB:['سفلي B','Bas du corps B']};
+const PRIO={chest:'fly ipress hpress',back:'vpull hrow',sh:'lat rear ohp',arms:'bi tri',legs:'squat ham calf',glutes:'glute hinge'};
+const PAT={squat:['أمام الفخذ','Cuisses'],hinge:['الأرداف وخلف الفخذ','Fessiers, ischios'],ham:['خلف الفخذ','Ischios'],hpress:['الصدر','Pectoraux'],ipress:['أعلى الصدر','Haut des pecs'],vpull:['الظهر','Dos'],hrow:['الظهر','Dos'],ohp:['الكتف','Épaules'],fly:['الصدر','Pectoraux'],lat:['الكتف الجانبي','Épaules, côté'],rear:['الكتف الخلفي','Arrière d’épaule'],bi:['بايسبس','Biceps'],tri:['ترايسبس','Triceps'],calf:['السمانة','Mollets'],glute:['الأرداف','Fessiers'],adduc:['داخل الفخذ','Adducteurs'],core:['البطن','Abdos']};

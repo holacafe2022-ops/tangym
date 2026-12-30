@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>حصّتي — Ma séance</title>
+<meta name="claude:search" content="A bilingual Arabic and French gym coaching app for club members. It asks about goal, level, days, session length and injuries, then builds a training programme with photos, alternatives for busy machines, a rest timer and weight suggestions. A coach page shows what each client did and skipped, from a message the client sends. The coach’s photo sits behind the question and home screens. Machine yellow and black; each session is drawn as a weight stack with a selector pin.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TANGYM"><meta name="theme-color" content="#141310">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;800&display=swap">
+<style>
+:root{--y:#F8C70A;--k:#141310;--w:#fff;--g:#ECEBE6;--m:#5E5B52;--r:#C4311E;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--y)}
+body{margin:0 auto;max-width:560px;min-height:100vh;background:var(--w);color:var(--k);font:16px/1.6 Alexandria,"Noto Kufi Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:34px;line-height:1.2;font-weight:800;text-wrap:balance}h2{font-size:20px;font-weight:800;line-height:1.35}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;text-align:start}
+:focus-visible{outline:3px solid #1B5FD9;outline-offset:2px}
+small,.s{font-size:14px;color:var(--m);line-height:1.6}bdi{unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.y{background:var(--y)}.p{padding:20px}.col{display:grid;gap:14px}.row{display:flex;gap:10px;align-items:center}.sp{justify-content:space-between}
+.go{display:block;width:100%;min-height:58px;background:var(--k);color:var(--y);font-weight:800;font-size:18px;text-align:center;border-radius:6px;padding:10px 16px}
+.go:disabled{opacity:.35}.alt{background:none;color:var(--k);box-shadow:inset 0 0 0 2px var(--k)}
+.lnk{min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+/* questions */
+.q{min-height:100vh;display:flex;flex-direction:column;gap:22px;padding:18px 20px 24px}
+.bar{height:8px;background:#0002;flex:1}.bar i{display:block;height:100%;background:var(--k);transition:width .25s}
+.o{display:block;width:100%;min-height:62px;padding:12px 16px;background:#fff7;border-radius:6px;font-weight:600;font-size:18px}
+.o span{display:block;font-weight:400;font-size:14px}.o[aria-pressed=true]{background:var(--k);color:var(--y)}
+.f{display:grid;gap:4px;font-weight:600}.f input{width:100%;height:56px;border:0;border-radius:6px;background:#fff;padding:0 14px;font-size:20px;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.err{background:var(--k);color:#fff;padding:12px 14px;border-radius:6px}
+/* coach photo behind the page */
+.bg{background:linear-gradient(#0c0b0a66,#0c0b0a40),#0c0b0a url(coach.jpg) center bottom/cover no-repeat;color:#fff}
+.bg .o{background:#141310d9;color:#fff}.bg .o[aria-pressed=true]{background:var(--y);color:var(--k)}.bg .go{background:var(--y);color:var(--k)}.bg .f input{color:var(--k)}.bg .bar{background:#fff4}.bg .bar i{background:var(--y)}.bg .err{background:var(--r)}
+.hero{min-height:330px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;background-position:center,center 78%}
+/* stack */
+.stk{position:relative;padding:0 0 4px;display:grid;gap:3px}
+.stk::before{content:"";position:absolute;inset-block:-18px 0;inset-inline-start:27px;width:6px;background:#8d8b84}
+.pl{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:62px;background:var(--k);color:#fff;border-radius:4px;padding:9px 16px}
+.pl i{flex:none;width:20px;height:20px;border-radius:50%;background:#8d8b84;box-shadow:inset 0 0 0 5px #3a3833}
+.pl b{display:block;font-weight:600;line-height:1.4}.pl em{font-style:normal;font-size:14px;color:#d8d5ca}
+.pl.at i,.pl.dn i{background:var(--y);box-shadow:none}.pl.at::after{content:"";position:absolute;inset-inline-start:-14px;width:46px;height:8px;background:var(--y);border-radius:4px}
+.y .pl.at::after{background:#C4311E}.y .pl.at i{background:#C4311E}
+.pl.dn b{opacity:.6;text-decoration:line-through}.pl.off{background:#0000001c;color:#3c3929;min-height:40px;padding-block:5px}.pl.off b{font-weight:400;font-size:14px}.pl.off i{background:#8d8b8480;box-shadow:none}
+.ch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ch button{min-height:52px;text-align:center;background:#fff7;border-radius:6px;font-weight:800;font-size:18px;line-height:1.1}.ch small{display:block;color:inherit;font-weight:400;font-size:13px}.ch [aria-pressed=true]{background:var(--k);color:var(--y)}
+/* session */
+.ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--k)}.ph.one{grid-template-columns:1fr}.ph figure{margin:0;position:relative}.ph img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#ddd}.ph.one img{aspect-ratio:4/3;object-position:50% 40%}.ph figcaption{position:absolute;bottom:0;inset-inline-start:0;background:var(--y);font-size:13px;font-weight:600;padding:2px 10px}
+.set{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) 56px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #d9d7cf}
+.set>b{font-size:20px;text-align:center}.st{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;background:var(--g);border-radius:6px;height:52px;align-items:center}.st button{height:52px;text-align:center;font-size:22px;font-weight:600}.st input{width:100%;border:0;background:none;text-align:center;font-weight:800;font-size:18px;height:52px;padding:0}
+.ok{height:52px;border-radius:6px;background:var(--k);color:var(--y);text-align:center;font-weight:800;font-size:22px}.set.dn .ok{background:var(--y);color:var(--k)}.set.dn .st{background:#fbeeb4}
+.hd{font-size:13px;color:var(--m);border:0;padding:0;text-align:center}
+.say{background:var(--y);padding:12px 16px;border-radius:6px;font-weight:600}
+.rest{position:sticky;bottom:0;background:var(--k);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:16px;z-index:3}.rest b{font-size:34px;font-weight:800;color:var(--y);line-height:1;min-width:92px}.rest button{min-height:44px;padding:0 14px;box-shadow:inset 0 0 0 1px #8d8b84;border-radius:6px}
+nav{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--k);z-index:2}nav button{min-height:60px;text-align:center;color:#d8d5ca;font-size:14px;font-weight:600}nav [aria-current]{color:var(--k);background:var(--y)}
+.b8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;height:130px}.b8 div{display:grid;align-content:end;height:100%;text-align:center;font-size:13px;font-weight:600}.b8 i{display:block;background:var(--k);min-height:3px}.b8 .now i{background:var(--y)}
+.li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #d9d7cf;align-items:center;width:100%}
+.big{font-size:40px;font-weight:800;line-height:1.1}
+details{border-top:3px solid var(--k);padding-top:12px}summary{cursor:pointer;min-height:44px;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:space-between}summary::after{content:"+";font-size:26px}details[open] summary::after{content:"−"}
+textarea{width:100%;height:90px;font:13px monospace;border:1px solid var(--m);border-radius:6px}
+#to{position:fixed;inset-inline:16px;top:16px;margin:auto;max-width:520px;background:var(--k);color:#fff;padding:14px 18px;border-radius:6px;z-index:9;box-shadow:0 0 0 3px var(--y)}#to:empty{display:none}
+</style></head><body>
+<main id="app"></main><div id="to" role="status"></div>
+<script src="photos.js"></script><script src="data.js"></script><script src="engine.js"></script><script src="coach.js"></script><script src="app.js"></script>
+</body></html>
